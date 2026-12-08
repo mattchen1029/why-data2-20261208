@@ -28,6 +28,13 @@ LINE = (
 
 
 def main() -> None:
+    # Guard: the competition gate requires a single non-blank line of
+    # 1-200 characters. Fail loudly here instead of writing an entry
+    # the grader would reject.
+    if not LINE.strip():
+        raise ValueError("LINE must not be blank")
+    if not 1 <= len(LINE) <= 200:
+        raise ValueError(f"LINE must be 1-200 chars, got {len(LINE)}")
     # The grader mounts /output; OUTPUT_DIR exists only so a clean local
     # run can point at a throwaway directory instead.
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
